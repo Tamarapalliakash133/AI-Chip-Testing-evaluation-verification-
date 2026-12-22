@@ -1,0 +1,59 @@
+.offers,
+.usage {
+  display: grid;
+  gap: 14px;
+  margin: 18px 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+}
+.usage {
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+}
+.offers article {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+.offers .current {
+  border-color: #57dfc3;
+}
+.offers h2 {
+  margin: 12px 0 4px;
+}
+.offers strong {
+  font-size: 28px;
+}
+.offers ul {
+  padding-left: 17px;
+  color: #bbccde;
+  line-height: 1.75;
+  margin-bottom: 24px;
+}
+.offers li::marker {
+  color: #57dfc3;
+}
+.offers button,
+.offers a {
+  margin-top: auto;
+  text-align: center;
+}
+.gate .auth-switch {
+  display: flex;
+  gap: 8px;
+  margin-top: 22px;
+}
+.gate .auth-switch button {
+  flex: 1;
+}
+.gate form > .primary {
+  width: 100%;
+  margin-top: 8px;
+}
+.gate details {
+  margin-top: 20px;
+  color: #a6bed7;
+}
+.gate form h1 {
+  font-size: 25px;
+  margin: 18px 0 10px;
+}

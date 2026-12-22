@@ -1,0 +1,11 @@
+fastapi>=0.110
+uvicorn[standard]>=0.27
+numpy>=1.26
+psutil>=5.9
+SQLAlchemy>=2.0
+PyJWT>=2.9
+PyYAML>=6
+reportlab>=4
+httpx>=0.27
+psycopg[binary]>=3.2
+celery[redis]>=5.4

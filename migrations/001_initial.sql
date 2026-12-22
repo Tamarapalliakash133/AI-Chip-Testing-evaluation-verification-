@@ -1,0 +1,11 @@
+-- Initial local control-plane schema. The application applies this model idempotently.
+PRAGMA foreign_keys=ON;
+CREATE TABLE IF NOT EXISTS projects (id TEXT PRIMARY KEY, name TEXT NOT NULL, description TEXT NOT NULL, created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS devices (id TEXT PRIMARY KEY, name TEXT NOT NULL, manufacturer TEXT NOT NULL, chip TEXT NOT NULL, architecture TEXT NOT NULL, device_type TEXT NOT NULL, memory_gb REAL, precision TEXT NOT NULL, driver_version TEXT, runtime_version TEXT, runner_status TEXT NOT NULL, temperature REAL, utilization REAL, project_id TEXT REFERENCES projects(id), created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS datasets (id TEXT PRIMARY KEY, name TEXT NOT NULL, version TEXT NOT NULL, format TEXT NOT NULL, cases_count INTEGER NOT NULL, tolerance REAL NOT NULL, status TEXT NOT NULL, project_id TEXT REFERENCES projects(id), payload TEXT NOT NULL, created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS workloads (id TEXT PRIMARY KEY, name TEXT NOT NULL, category TEXT NOT NULL, description TEXT NOT NULL, default_precision TEXT NOT NULL, tags TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS evaluations (id TEXT PRIMARY KEY, name TEXT NOT NULL, project_id TEXT REFERENCES projects(id), device_id TEXT REFERENCES devices(id), workload_id TEXT REFERENCES workloads(id), dataset_id TEXT REFERENCES datasets(id), status TEXT NOT NULL, progress INTEGER NOT NULL, iterations INTEGER NOT NULL, dimensions INTEGER NOT NULL, precision TEXT NOT NULL, metrics TEXT NOT NULL, started_at TEXT, finished_at TEXT, error TEXT, seed INTEGER NOT NULL, created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS metric_results (id TEXT PRIMARY KEY, evaluation_id TEXT REFERENCES evaluations(id), metric TEXT NOT NULL, value REAL, unit TEXT NOT NULL, kind TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS telemetry (id TEXT PRIMARY KEY, evaluation_id TEXT REFERENCES evaluations(id), timestamp TEXT NOT NULL, utilization REAL, memory_mb REAL, temperature REAL, power_w REAL, latency_ms REAL, throughput REAL);
+CREATE TABLE IF NOT EXISTS test_results (id TEXT PRIMARY KEY, evaluation_id TEXT REFERENCES evaluations(id), test_name TEXT NOT NULL, passed INTEGER NOT NULL, max_abs_error REAL, message TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS audit_logs (id TEXT PRIMARY KEY, action TEXT NOT NULL, resource_id TEXT, created_at TEXT NOT NULL);

@@ -1,0 +1,50 @@
+﻿x-service: &control
+  build: .
+  environment:
+    SILICA_DATABASE: postgresql+psycopg://silica:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@db/silica
+    SILICA_SECRET: ${SILICA_SECRET:?set SILICA_SECRET}
+    SILICA_REDIS: redis://redis:6379/0
+    SILICA_SECURE: ${SILICA_SECURE:-0}
+    SILICA_AUTH: ${SILICA_AUTH:-1}
+    SILICA_PUBLIC_URL: ${SILICA_PUBLIC_URL:-http://127.0.0.1:8000}
+    STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+    STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
+    STRIPE_ENTERPRISE_PRICE_ID: ${STRIPE_ENTERPRISE_PRICE_ID:-}
+    SILICA_SALES_EMAIL: ${SILICA_SALES_EMAIL:-}
+  depends_on:
+    db:
+      condition: service_healthy
+    redis:
+      condition: service_started
+services:
+  silica:
+    <<: *control
+    ports: ["127.0.0.1:8000:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/openapi.json')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  scheduler:
+    <<: *control
+    command: ["celery", "-A", "backend.tasks:app", "worker", "-B", "--concurrency=1", "--loglevel=INFO"]
+    depends_on:
+      silica:
+        condition: service_healthy
+  redis:
+    image: redis:7-alpine
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: silica
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      POSTGRES_DB: silica
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U silica"]
+      interval: 5s
+      retries: 12
+    volumes:
+      - silica-postgres:/var/lib/postgresql/data
+volumes:
+  silica-postgres:
+  silica-data:
