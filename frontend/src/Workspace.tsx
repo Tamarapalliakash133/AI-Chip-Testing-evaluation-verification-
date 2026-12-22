@@ -37,6 +37,7 @@ const icons = {
   Projects: FolderClosed,
   Datasets: Database,
   Workloads: Layers3,
+  "RTL verification": Cpu,
   Evaluations: Activity,
   Comparison: ArrowLeftRight,
   Regression: ChartNoAxesCombined,
@@ -49,6 +50,7 @@ const descriptions = {
   Projects: "Organize devices, datasets and evaluations by project.",
   Datasets: "Create, validate and version your golden reference data.",
   Workloads: "Choose a benchmark to configure on your hardware.",
+  "RTL verification": "Find missing tests and reproduce failures locally with Yosys.",
   Evaluations: "Inspect active jobs and review completed runs.",
   Reports: "Download the results of completed evaluations.",
   Comparison: "Compare devices using matching workloads and settings.",
@@ -59,7 +61,7 @@ const descriptions = {
 };
 const groups = [
   ["Workspace", "Overview", "Projects", "Hardware"],
-  ["Testing", "Datasets", "Workloads", "Evaluations"],
+  ["Testing", "Datasets", "Workloads", "RTL verification", "Evaluations"],
   ["Analysis", "Comparison", "Regression", "Reports"],
   ["Account", "Pricing"],
 ];

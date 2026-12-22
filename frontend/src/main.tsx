@@ -23,6 +23,7 @@ import {
   ChartNoAxesCombined,
 } from "lucide-react";
 import { Pricing } from "./Pricing";
+import Verification from "./Verification";
 import { connectBoard } from "./board";
 
 type Row = Record<string, any>;
@@ -937,6 +938,7 @@ function App() {
       )}
       {page === "Datasets" && <Datasets s={s} refresh={refresh} />}
       {page === "Workloads" && <Workloads s={s} start={start} />}
+      {page === "RTL verification" && <Verification key={project} />}
       {page === "New evaluation" && <Wizard {...{ s, op, open, go }} />}
       {page === "Pricing" && <Pricing {...{ s, api, refresh }} />}
       {page === "Run details" && <Detail {...{ id, refresh, paid }} />}
